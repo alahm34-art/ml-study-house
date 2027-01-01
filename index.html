@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>من المقرر إلى رسالتك</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap"><style>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>من المقرر إلى رسالتك</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D6B60"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="رسالتي"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap"><style>
 :root{--bg:#F1F4F2;--surface:#FFFFFF;--ink:#15212A;--muted:#5A6771;--line:#D9E0DC;--accent:#0D6B60;--accent-ink:#FFFFFF;--accent-soft:#DCEFEA;--key:#9A5B08;--key-soft:#FBF0DD;--ok:#2D8547;--ok-soft:#E2F3E6;--bad:#B42318;--bad-soft:#FCE9E7;--f-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-en:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--f-disp:"Readex Pro","IBM Plex Sans Arabic",sans-serif;--r:14px}
 @media (prefers-color-scheme: dark){:root{--bg:#0E1417;--surface:#162027;--ink:#E6ECE9;--muted:#9BA8AF;--line:#25323A;--accent:#3BBFA9;--accent-ink:#06211C;--accent-soft:#11332D;--key:#E7AE57;--key-soft:#33270F;--ok:#5CC57C;--ok-soft:#12301E;--bad:#F27A66;--bad-soft:#3A1915;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -90,6 +90,12 @@ ol.l,ul.l{margin:0;padding-inline-start:22px}ol.l li,ul.l li{margin-bottom:8px}
 .chk{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
 .chk .opt{margin-top:6px}
 .legend{font-size:13px;color:var(--muted)}
+.why{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.why summary{cursor:pointer;color:var(--key);font-weight:700}
+.fsbtn{min-height:34px;padding:2px 10px;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.top .toprow{flex-wrap:nowrap}.top .tools{display:flex;gap:6px;align-items:center}
+.keys{margin:0;padding-inline-start:20px}.keys li{margin-bottom:6px}
+#app{padding-top:env(safe-area-inset-top)}
 .tg{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:var(--f-en);font-size:12.5px;font-weight:600;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:0 8px;margin:0 2px;white-space:nowrap;line-height:1.7}
 .rt{width:100%;border-collapse:collapse;font-size:12px;direction:ltr;font-family:var(--f-en);margin:6px 0}
 .rt th{font-family:var(--f-ar);font-weight:700;color:var(--muted);text-align:left;padding:4px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -118,7 +124,7 @@ const doneN = () => LS.filter(l => S.done[l.id]).length;
 const DS = D.decs, ND = DS.length;
 function top(){
   const n = DS.filter(d => S.dec && S.dec[d.id]).length;
-  return `<div class="top"><div class="toprow"><p class="brand">🎓 من المقرر إلى رسالتك</p>${view.name !== 'home' ? '<button class="btn ghost small" data-act="home">الرئيسية</button>' : `<span class="meta">${n} / ${ND} قرارات</span>`}</div><div class="bar"><i style="width:${Math.round(n / ND * 100)}%"></i></div></div>`;
+  return `<div class="top"><div class="toprow"><p class="brand">${view.name === 'home' ? '🎓 من المقرر إلى رسالتك' : '🎓 رسالتي'}</p><span class="tools"><button class="fsbtn" data-act="fs" data-d="-1" aria-label="تصغير الخط">أ−</button><button class="fsbtn" data-act="fs" data-d="1" aria-label="تكبير الخط">أ+</button>${view.name !== 'home' ? '<button class="btn ghost small" data-act="home">الرئيسية</button>' : `<span class="meta">${n}/${ND}</span>`}</span></div><div class="bar"><i style="width:${Math.round(n / ND * 100)}%"></i></div></div>`;
 }
 function chip(l){
   const q = S.quiz[l.id];
@@ -131,6 +137,8 @@ function home(){
   let h = top() + `<div class="stack">`;
   h += `<section class="panel"><h2>من المقرر إلى رسالتك</h2><p class="sub">${D.head}</p><p>خمسة أسئلة تواجه رسالتك. في كل سؤال: تفهم من الشرائح التي تجيب عنه فقط، ثم تقرر ما تكتبه في المنهجية، ثم تتدرب على الدفاع عنه. والدروس المفصّلة في آخر الصفحة للتعمق.</p>
   <div class="method" style="grid-template-columns:repeat(3,1fr)"><div><b>١</b><br>افهم</div><div><b>٢</b><br>قرّر</div><div><b>٣</b><br>دافع</div></div></section>`;
+  h += installCard();
+  if (S.prev && S.prev.ev && S.prev.ev.length) h += `<button class="row" data-act="recall"><span class="num">🔁</span><span class="tx"><b>استذكار الجلسة السابقة</b><span>${S.recallDone ? 'أعد الاستذكار متى شئت' : 'دقيقتان قبل أن تبدأ'}</span></span><span class="chip go">ابدأ</span></button>`;
   h += `<button class="row here" data-act="lab"><span class="num">🧪</span><span class="tx"><b>ابدأ من هنا: مختبر التقسيم</b><span>8 شاشات قصيرة، تضغط وتجرّب بيدك على بيانات رسالتك</span></span><span class="chip go">جرّب</span></button>`;
   { const dn = dueTerms().length; h += `<button class="row" data-act="terms"><span class="num">📇</span><span class="tx"><b>المصطلحات (${TM.length})</b><span>${dn ? dn + ' مصطلحًا مستحقًا اليوم، خمس دقائق' : 'لا شيء مستحق اليوم'}</span></span><span class="chip go">راجع</span></button>`; }
   h += planHtml();
@@ -245,13 +253,86 @@ function planHtml(){
   const chipOf = p => p.s === 'ready' ? `<span class="chip done">${p.note}</span>` : p.s === 'part' ? `<span class="chip part">جاهز جزئيًا</span>` : `<span class="chip soon">قادم</span>`;
   return `<section class="panel plan"><h3>خطتك لتصير خبيرًا (${D.plan.length})</h3><p class="sub">هذه المواضع التي يسألك عنها الممتحن. كل ما يجهز يُضاف هنا.</p><div class="stack" style="gap:8px">${D.plan.map((p, k) => `<button class="row" ${p.act ? `data-act="${p.act}" data-id="${p.id}"` : 'disabled'}><span class="num">${k + 1}</span><span class="tx"><b>${p.t}</b><span>${p.note}</span></span>${chipOf(p)}</button>`).join('')}</div></section>`;
 }
+
+const SGAP = 30 * 60 * 1000;
+(function initSession(){
+  const now = Date.now();
+  S.ss = S.ss || {start: now, last: now, ev: []};
+  if (now - S.ss.last > SGAP){ if (S.ss.ev.length) { S.prev = S.ss; S.recallDone = false; } S.ss = {start: now, last: now, ev: []}; }
+  S.ss.last = now; save();
+})();
+function logEv(e){ S.ss.ev.push(Object.assign({at: Date.now()}, e)); S.ss.ev = S.ss.ev.slice(-100); S.ss.last = Date.now(); save(); }
+function shuffleIdx(n){ const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const LAB_CHK = [
+ ['السطر الواحد في الملف اسمه بالإنجليزي...', ['Record (ريكورد)', 'Block (بلوك)', 'Label (ليبل)'], 0],
+ ['من أي سطر تبدأ كتلة DOS_SYN_Hping؟', ['20,792', '12,508', '87,053'], 0],
+ ['السطر الذي يكاد يطابق جاره اسمه...', ['Near-duplicate (نير-دوبليكيت)', 'Baseline (بيس-لاين)', 'Padding (بادنق)'], 0],
+ ['نافذتان متتاليتان طولهما 5 تشتركان في...', ['4 سطور', 'سطر واحد', 'لا شيء'], 0],
+ ['كم نافذة اختبار تسرّبت بالقرعة على كتلة DOS_SYN_Hping كاملة؟', ['كلها: 14,395 من 14,395', 'نصفها تقريبًا', 'ولا نافذة'], 0],
+ ['بعد قص الكتلة بالترتيب، أين بقيت المشكلة؟', ['السطران على جانبي خط القص متطابقان', 'في أول الملف', 'في عمود الجواب'], 0],
+ ['إذا كان Window size = 20، فكم سطرًا تحذف عند خط القص؟', ['20', '5', '1'], 0],
+ ['متى تحذف المكرر (Deduplication)؟', ['قبل القص', 'بعد القص', 'لا داعي لحذفه'], 0],
+];
+function buildRecall(){
+  const P = S.prev; if (!P || !P.ev.length) return null;
+  const labSeen = [...new Set(P.ev.filter(e => (e.k === 'lab' || e.k === 'lq') && e.s >= 0 && e.s < LAB_CHK.length).map(e => e.s))].sort((a, b) => a - b);
+  const wrongLab = [...new Set(P.ev.filter(e => e.k === 'lq' && !e.ok && e.s < LAB_CHK.length).map(e => e.s))];
+  const termsSeen = [...new Set(P.ev.filter(e => e.k === 'tm' && TM[e.i]).map(e => e.i))];
+  const wrongTerms = [...new Set(P.ev.filter(e => e.k === 'tm' && !e.ok && TM[e.i]).map(e => e.i))];
+  const decs = [...new Set(P.ev.filter(e => e.k === 'dec').map(e => e.id))];
+  const les = [...new Set(P.ev.filter(e => e.k === 'les').map(e => e.id))];
+  const qs = [];
+  const labPick = (wrongLab.length ? wrongLab : labSeen.slice().reverse());
+  if (labPick.length) { const s = labPick[0]; const c = LAB_CHK[s]; qs.push({type: 'mc', q: c[0], opts: c[1], right: c[2], order: shuffleIdx(c[1].length), fb: LAB_KEY[s]}); }
+  const tPick = wrongTerms.length ? wrongTerms : termsSeen;
+  if (tPick.length) { const i = tPick[0]; const others = shuffleIdx(TM.length).filter(k => k !== i).slice(0, 2); const opts = [TM[i].ar, TM[others[0]].ar, TM[others[1]].ar]; qs.push({type: 'mc', q: `ماذا يعني ${TM[i].en}؟`, opts, right: 0, order: shuffleIdx(3), fb: `${TM[i].en} (${TM[i].pr}): ${TM[i].m}`}); }
+  const whyS = labSeen.length ? labSeen[labSeen.length - 1] : null;
+  if (whyS != null) qs.push({type: 'why', q: LAB_WHY[whyS][0], a: LAB_WHY[whyS][1]});
+  if (labPick.length > 1 && qs.length < 3) { const s = labPick[1]; const c = LAB_CHK[s]; qs.push({type: 'mc', q: c[0], opts: c[1], right: c[2], order: shuffleIdx(c[1].length), fb: LAB_KEY[s]}); }
+  const keys = labSeen.map(s => LAB_KEY[s]);
+  decs.forEach(id => { const d = DS.find(x => x.id === id); if (d) keys.push('القرار ' + id + ': ' + d.dec.replace(/<[^>]+>/g, '')); });
+  les.forEach(id => { const l = LS.find(x => x.id === id); if (l) keys.push('قرأت الدرس ' + id + ': ' + l.t); });
+  if (termsSeen.length) keys.push('راجعت ' + termsSeen.length + ' مصطلحًا' + (wrongTerms.length ? '، منها ' + wrongTerms.length + ' سترجع لك غدًا' : ''));
+  if (!qs.length && !keys.length) return null;
+  const mins = Math.max(1, Math.round((P.last - P.start) / 60000));
+  return {qs: qs.slice(0, 3), keys, when: new Date(P.start).toLocaleDateString('ar-SA-u-nu-latn', {weekday: 'long', day: 'numeric', month: 'long'}), mins};
+}
+function recallView(){
+  const R = view.R; if (!R) return home();
+  let h = top() + `<div class="slh"><span>استذكار قبل أن تبدأ</span><button class="linkbtn" data-act="rskip">تخطَّ</button></div>`;
+  h += `<section class="panel big"><h2>ماذا بقي في ذهنك من الجلسة السابقة؟</h2><p class="sub">جلستك يوم ${R.when}، نحو ${R.mins} دقيقة. جاوب قبل أن تنظر إلى الملخص: الاسترجاع يثبّت أكثر من إعادة القراءة.</p></section>`;
+  R.qs.forEach((q, n) => {
+    h += `<section class="panel" style="margin-top:10px"><p class="meta">سؤال ${n + 1} من ${R.qs.length}</p><p><b>${q.q}</b></p>`;
+    if (q.type === 'mc'){
+      const a = view.ra[n];
+      h += q.order.map(j => { let c = ''; if (a != null){ if (j === q.right) c = ' right'; else if (j === a) c = ' wrong'; } return `<button class="opt${c}" data-act="rans" data-n="${n}" data-j="${j}"${a != null ? ' disabled' : ''}><span class="a" style="color:var(--ink);font-size:15px">${q.opts[j]}</span></button>`; }).join('');
+      if (a != null) h += `<p class="res ${a === q.right ? 'good' : 'warn'}" style="margin-top:8px">${a === q.right ? 'صحيح. ' : 'ليس تمامًا. '}${q.fb}</p>`;
+    } else {
+      h += `<details class="why" style="border:0;margin-top:0;padding-top:0"><summary>فكّر بصوتك ثم اكشف الجواب</summary><p style="margin-top:6px">${q.a}</p></details>`;
+    }
+    h += `</section>`;
+  });
+  h += `<section class="panel" style="margin-top:10px"><h3>أهم ما رأيته في الجلسة السابقة (${R.keys.length})</h3><ol class="keys">${R.keys.map(k => `<li>${k}</li>`).join('')}</ol></section>`;
+  h += `<button class="btn" style="width:100%;margin-top:12px" data-act="rgo">تابع من حيث توقفت</button>`;
+  return h;
+}
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view.name === 'home') render(); });
+const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function installCard(){
+  if (standalone() || S.hideInstall) return '';
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const how = installEvt ? '<button class="btn small" data-act="install">ثبّته الآن</button>' : ios ? '<span class="meta">في Safari: زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</span>' : '<span class="meta">في Chrome: القائمة ⋮، ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span>';
+  return `<section class="panel"><h3>📲 ثبّته على جوالك</h3><p class="sub" style="margin-bottom:8px">يفتح ملء الشاشة بأيقونته، ويعمل حتى بلا إنترنت.</p><div class="nav" style="align-items:center">${how}<button class="linkbtn" data-act="hideinst">لاحقًا</button></div></section>`;
+}
+function applyFs(){ app.style.zoom = S.fs || 1; }
 const LAB_REC = [['68,121','tcp','0.000001'],['68,122','tcp','0.000001']];
 function strip(n, cls){ let h = `<div class="labstrip">`; for (let i = 0; i < n; i++) h += `<div class="lc ${cls(i) || ''}">${i + 1}</div>`; return h + `</div>`; }
 function rnd01(){ view.seed = (view.seed * 16807) % 2147483647; return view.seed / 2147483647; }
 function chk(s, q, opts, right, fb){
   const a = view.ans[s];
   let h = `<div class="chk"><p style="margin:0"><b>تأكد: ${q}</b></p>`;
-  h += opts.map((o, j) => { let c = ''; if (a != null){ if (j === right) c = ' right'; else if (j === a) c = ' wrong'; } return `<button class="opt${c}" data-act="labq" data-s="${s}" data-j="${j}"${a != null ? ' disabled' : ''}><span class="a" style="color:var(--ink);font-size:15px">${o}</span></button>`; }).join('');
+  h += opts.map((o, j) => { let c = ''; if (a != null){ if (j === right) c = ' right'; else if (j === a) c = ' wrong'; } return `<button class="opt${c}${j === right ? ' isright' : ''}" data-act="labq" data-s="${s}" data-j="${j}"${a != null ? ' disabled' : ''}><span class="a" style="color:var(--ink);font-size:15px">${o}</span></button>`; }).join('');
   if (a != null) h += `<p class="res ${a === right ? 'good' : 'warn'}" style="margin-top:8px">${a === right ? 'صحيح. ' : 'ليس تمامًا. '}${fb}</p>`;
   return h + `</div>`;
 }
@@ -312,15 +393,37 @@ const LAB = [
   <div class="terms">${LAB_TERMS.map(t => `<div class="term"><span class="t">${t[0]}</span><span>${t[2]} <span class="p">(${t[1]})</span></span></div>`).join('')}</div>
   <p class="res good">أضفتها إلى بطاقات المصطلحات، وسترجع لك في مراجعة الأيام القادمة.</p>`})
 ];
+
+const LAB_WHY = [
+ ['لماذا نحتاج عمود الجواب (Label) في التدريب؟', 'النموذج يتعلم من المقارنة بين الأعمدة والجواب. بدون الجواب لا يعرف ما الصحيح. وفي الاختبار نخفي الجواب عن النموذج، ثم نقارن تنبؤه بالجواب الحقيقي.'],
+ ['لماذا ترتيب الملف في كتل يهمك؟', 'لو قصصت الملف كله مرة واحدة، فآخر 15% منه (من السطر 104,650) فيها كل كتل NMAP وMetasploit، فلا يراها التدريب أبدًا. لذلك تقص كل كتلة وحدها.'],
+ ['لماذا تتشابه السطور المتجاورة في DOS_SYN_Hping؟', 'أداة الهجوم تكرر الاتصال نفسه آلاف المرات في وقت قصير: حزمة ذهاب واحدة وحزمة عودة واحدة (fwd = 1 وbwd = 1). فتخرج الأعمدة نفسها تقريبًا في كل سطر.'],
+ ['لماذا نستخدم النوافذ أصلًا إن كانت تتداخل؟', 'لأن بعض الهجمات لا تظهر في سطر واحد، بل في تتابع السطور. والتداخل داخل التدريب وحده لا يضر. الضرر فقط حين تعبر نافذة أو جارتها بين التدريب والاختبار.'],
+ ['لماذا تبدو النتيجة ممتازة مع القرعة؟', 'لأن النموذج يرى في الاختبار سطورًا رآها في التدريب، فيتذكرها. النتيجة تقيس الذاكرة، لا القدرة على كشف هجوم جديد. والممتحن يعرف ذلك، فيسأل عنه أولًا.'],
+ ['لماذا نقص كل كتلة بالترتيب، لا بالقرعة داخلها؟', 'لأن القرعة داخل الكتلة تعيد المشكلة نفسها: السطر في التدريب وجاره في الاختبار. القص بالترتيب يجعل كل جزء قطعة واحدة متصلة، فلا يتلاصق جاران إلا عند خط القص.'],
+ ['لماذا يكون الفراغ بطول النافذة بالضبط؟', 'آخر نافذة في التدريب وأول نافذة في التحقق، بلا فراغ، تكونان متجاورتين وشبه متطابقتين كما رأيت في شاشة 4. حذف سطور بطول نافذة يضع بينهما نافذة كاملة محذوفة، فلا تبقيان جارتين.'],
+ ['لماذا لا يكفي القص لمنع المكرر؟', 'السطر المكرر حرفيًا قد يظهر في أول الكتلة وآخرها، بعيدًا عن خط القص، مثل السطرين 56,609 و101,252. القص يفصل المتجاورين فقط، فلا بد من حذف المكرر قبله.'],
+];
+const LAB_KEY = [
+ 'ملفك 123,117 سطرًا، وكل سطر سجل (Record)، والعمود الأخير هو الجواب (Label).',
+ 'في ملفك 12 كتلة (Contiguous block)، وDOS_SYN_Hping تبدأ من السطر 20,792.',
+ 'السطر وجاره داخل الكتلة شبه نسخة (Near-duplicate).',
+ 'النافذة 5 سطور (Window size)، والتالية تتحرك سطرًا (Stride) فتشاركها 4.',
+ 'القرعة سرّبت كل نوافذ الاختبار: 14,395 من 14,395 (Data leakage).',
+ 'قص كل كتلة بالترتيب (Chronological split): 70% تدريب، ثم 15% تحقق، ثم 15% اختبار.',
+ 'احذف عند خط القص سطورًا بطول النافذة (Purging).',
+ 'احذف المكرر أولًا (Deduplication): 1,455 سطر اختبار مطابق صارت 0.',
+];
+function whyHtml(s){ const w = LAB_WHY[s]; if (!w) return ''; return `<details class="why"><summary>عمّق فهمك: ${w[0]}</summary><p style="margin-top:6px">فكّر في الجواب أولًا، ثم اقرأ:</p><p>${w[1]}</p></details>`; }
 function lab(){
   const s = view.s, L = LAB.length, p = LAB[s]();
   let h = top() + `<div class="slh"><span>المختبر · الشاشة ${s + 1} من ${L}</span><button class="linkbtn" data-act="home">الرئيسية</button></div>`;
   h += `<div class="toc">${LAB.map((_, i) => `<button data-act="labstep" data-s="${i}" style="${i === s ? 'background:var(--accent);color:var(--accent-ink);border-color:var(--accent)' : ''}">${i + 1}</button>`).join('')}</div>`;
-  h += `<section class="panel" style="margin-top:10px"><h2>${p.t}</h2>${p.b}</section>`;
+  h += `<section class="panel" style="margin-top:10px"><h2>${p.t}</h2>${p.b}${whyHtml(s)}</section>`;
   h += `<div class="nav" style="margin-top:14px">${s > 0 ? `<button class="btn ghost small" data-act="labstep" data-s="${s - 1}">السابق</button>` : '<span></span>'}${s < L - 1 ? `<button class="btn small" data-act="labstep" data-s="${s + 1}">التالي</button>` : '<button class="btn small" data-act="dec" data-id="1">إلى القرار 1</button>'}</div>`;
   return h;
 }
-function render(){ app.innerHTML = view.name === 'terms' ? termsView() : view.name === 'lab' ? lab() : view.name === 'lesson' ? lesson(view.id) : view.name === 'dec' ? decision(view.id) : home(); }
+function render(){ applyFs(); if (view.name !== 'recall') { S.lastView = {name: view.name, id: view.id, s: view.s}; save(); } app.innerHTML = view.name === 'recall' ? recallView() : view.name === 'terms' ? termsView() : view.name === 'lab' ? lab() : view.name === 'lesson' ? lesson(view.id) : view.name === 'dec' ? decision(view.id) : home(); }
 function go(v, target){
   view = v; render();
   if (target){ const el = document.getElementById(target); if (el){ el.scrollIntoView(); const d = el.querySelector('details'); if (d) d.open = true; return; } }
@@ -330,18 +433,25 @@ app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = +el.dataset.id;
   if (act === 'home') return go({name:'home'});
-  if (act === 'open'){ S.last = id; save(); return go({name:'lesson', id}, el.dataset.slide ? 's-' + el.dataset.slide : null); }
+  if (act === 'open'){ S.last = id; logEv({k:'les', id}); return go({name:'lesson', id}, el.dataset.slide ? 's-' + el.dataset.slide : null); }
+  S.ss.last = Date.now();
+  if (act === 'fs'){ S.fs = Math.min(1.5, Math.max(0.9, Math.round(((S.fs || 1) + 0.1 * +el.dataset.d) * 10) / 10)); save(); applyFs(); return; }
+  if (act === 'install'){ if (installEvt){ installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); } return; }
+  if (act === 'hideinst'){ S.hideInstall = 1; save(); return render(); }
+  if (act === 'recall'){ let R = null; try { R = buildRecall(); } catch (e) {} if (!R) return; return go({name:'recall', R, ra:{}}); }
+  if (act === 'rans'){ view.ra[+el.dataset.n] = +el.dataset.j; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (act === 'rskip' || act === 'rgo'){ S.recallDone = true; save(); const L = S.lastView; if (act === 'rgo' && L && L.name && L.name !== 'home' && L.name !== 'recall'){ if (L.name === 'lab') return go({name:'lab', s: L.s || 0, st:{}, ans:{}, seed:13}); if (L.name === 'terms') return go({name:'terms'}); if (L.name === 'dec' || L.name === 'lesson') return go({name: L.name, id: L.id}); } return go({name:'home'}); }
   if (act === 'terms'){ return go({name:'terms'}); }
   if (act === 'tstart'){ const q = dueTerms().slice(0, 10); if (!q.length) return; return go({name:'terms', mode:'cards', q, rev:false}); }
   if (act === 'trev'){ view.rev = true; return render(); }
-  if (act === 'tyes' || act === 'tno'){ S.tb = S.tb || {}; const i = view.q.shift(); const r = S.tb[i] || {box:-1};
+  if (act === 'tyes' || act === 'tno'){ S.tb = S.tb || {}; const i = view.q.shift(); logEv({k:'tm', i, ok: act === 'tyes'}); const r = S.tb[i] || {box:-1};
     if (act === 'tyes'){ r.box = Math.min(r.box + 1, 4); r.due = addDays(GAPS[r.box]); } else { r.box = 0; r.due = addDays(1); view.q.push(i); if (view.q.filter(x => x === i).length > 1) view.q.pop(); }
     S.tb[i] = r; save(); view.rev = false; return render(); }
-  if (act === 'lab'){ return go({name:'lab', s:0, st:{}, ans:{}, seed:13}); }
-  if (act === 'labstep'){ view.s = +el.dataset.s; render(); return window.scrollTo(0, 0); }
+  if (act === 'lab'){ logEv({k:'lab', s:0}); return go({name:'lab', s:0, st:{}, ans:{}, seed:13}); }
+  if (act === 'labstep'){ view.s = +el.dataset.s; logEv({k:'lab', s: view.s}); render(); return window.scrollTo(0, 0); }
   if (act === 'labdo'){ const k = el.dataset.k; if (k === 'win1') view.st.win = 1; else if (k === 'win2') view.st.win = 2; else if (k === 'rand'){ view.st.rand = (view.st.rand || 0) + 1; view.seed = Math.floor(Math.random() * 1e6) + 1; } else if (k === 'nodedup') view.st.dd = 1; else if (k === 'blocks') view.st.blocks = 1; else if (k === 'dedup') view.st.dd = 2; else view.st[k] = 1; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-  if (act === 'labq'){ view.ans[+el.dataset.s] = +el.dataset.j; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
-  if (act === 'dec'){ S.lastDec = id; save(); return go({name:'dec', id}); }
+  if (act === 'labq'){ view.ans[+el.dataset.s] = +el.dataset.j; logEv({k:'lq', s:+el.dataset.s, ok: el.classList.contains('isright')}); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (act === 'dec'){ S.lastDec = id; logEv({k:'dec', id}); return go({name:'dec', id}); }
   if (act === 'decdone'){ S.dec = S.dec || {}; if (S.dec[id]) delete S.dec[id]; else S.dec[id] = 1; save(); return render(); }
   if (act === 'jump'){ const t = document.getElementById(el.dataset.to); if (t) t.scrollIntoView({behavior:'smooth'}); return; }
   if (act === 'done'){ if (S.done[id]) delete S.done[id]; else S.done[id] = 1; save(); return render(); }
@@ -356,6 +466,8 @@ app.addEventListener('click', e => {
     const y = window.scrollY; render(); window.scrollTo(0, y); return;
   }
 });
+try { if (S.prev && S.prev.ev && S.prev.ev.length && !S.recallDone){ const R = buildRecall(); if (R) view = {name:'recall', R, ra:{}}; } } catch (e) { view = {name:'home'}; }
 render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(() => {}); }
 })();
 </script></body></html>
